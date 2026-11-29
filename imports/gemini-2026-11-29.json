@@ -1,0 +1,199 @@
+{
+  "source": "Gemini",
+  "status": "pending_playback_verification",
+  "note": "Candidate inventory only; do not count as playable or overwrite current production catalog. Verify against latest deployed catalog and allocate unused numeric codes before import. Candidate video IDs are search matches, not verified embeds or timelines.",
+  "songs": [
+    {
+      "title": "睫毛彎彎",
+      "artist": "王心凌",
+      "language": "國語",
+      "videoId": "QsOpA8SRrGA",
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "那些年",
+      "artist": "胡夏",
+      "language": "國語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "體面",
+      "artist": "于文文",
+      "language": "國語",
+      "videoId": "2HpPLVcyWjQ",
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "天后",
+      "artist": "陳勢安",
+      "language": "國語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "茫茫到深更",
+      "artist": "羅時豐",
+      "language": "台語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "富士山下",
+      "artist": "陳奕迅",
+      "language": "粵語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "K歌之王",
+      "artist": "陳奕迅",
+      "language": "粵語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "海闊天空",
+      "artist": "Beyond",
+      "language": "粵語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "月半小夜曲",
+      "artist": "李克勤",
+      "language": "粵語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "千千闋歌",
+      "artist": "陳慧嫻",
+      "language": "粵語",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "夜に駆ける",
+      "artist": "YOASOBI",
+      "language": "日文",
+      "videoId": "x8VYWazR5mE",
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "アイドル",
+      "artist": "YOASOBI",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Lemon",
+      "artist": "米津玄師",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "打上花火",
+      "artist": "DAOKO × 米津玄師",
+      "language": "日文",
+      "videoId": null,
+      "duet": true,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "残酷な天使のテーゼ",
+      "artist": "高橋洋子",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "First Love",
+      "artist": "宇多田光",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Pretender",
+      "artist": "Official髭男dism",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "ドライフラワー",
+      "artist": "優里",
+      "language": "日文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "language": "英文",
+      "videoId": "iKzRIweSBLA",
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "language": "英文",
+      "videoId": "_dK2tDK9grQ",
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Someone Like You",
+      "artist": "Adele",
+      "language": "英文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "language": "英文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "A Thousand Years",
+      "artist": "Christina Perri",
+      "language": "英文",
+      "videoId": null,
+      "duet": false,
+      "lyricOffsetSec": null
+    },
+    {
+      "title": "APT.",
+      "artist": "ROSÉ & Bruno Mars",
+      "language": "英文",
+      "videoId": null,
+      "duet": true,
+      "lyricOffsetSec": null
+    }
+  ]
+}
