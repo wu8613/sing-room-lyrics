@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#161718">
+<title>唱歌房・點歌與歌詞</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+<header class="masthead">
+  <a class="brand" href="./" aria-label="唱歌房首頁"><span class="brand-mark" aria-hidden="true"></span><h1>唱歌房</h1></a>
+  <button id="stageToggle" aria-pressed="false">進入演唱模式</button>
+</header>
+
+<details id="catalog" class="songbook" open><summary>KTV 點歌本</summary>
+<div id="shelves" role="group" aria-label="歌本分類"></div><p id="shelfCount" role="status"></p>
+<div class="catalog-search"><label for="catalogQuery">搜尋歌名、歌手或本房歌號</label><input id="catalogQuery" type="search" placeholder="例如：玖壹壹、晴天、1001"></div>
+<div id="catalogList"></div><button id="moreSongs" hidden>顯示更多歌曲</button><p id="onlineNote" role="status"></p><p id="catalogNote" role="status"></p>
+<a href="https://music.corp.com.tw/" target="_blank" rel="noopener">到台灣點歌王查各機台歌號 ↗</a></details>
+<form id="youtube" class="link-form">
+  <label for="url">今晚，想唱哪一首？</label>
+  <div class="link-input">
+    <span class="youtube-mark" aria-hidden="true">♪</span>
+    <input id="url" type="url" placeholder="貼上 YouTube 或 KKBOX 連結" required autocomplete="off">
+    <button class="primary" type="submit">載入歌曲 <span aria-hidden="true">＋</span></button>
+  </div>
+</form>
+<details class="songbook"><summary>待唱清單 <span id="queueCount">0</span></summary>
+  <form id="queueForm"><label>歌曲連結<input id="queueUrl" type="url" required placeholder="YouTube 或 KKBOX 分享連結"></label><label>歌名（選填）<input id="queueName" maxlength="120" placeholder="方便點歌時辨認"></label><button class="primary">加入待唱</button></form>
+  <p id="queueNote" role="status"></p><ol id="queueList"></ol></details>
+<p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+<div class="workspace">
+  <div class="source-column">
+    <section class="player-card">
+      <div id="emptyMedia" class="empty-media">
+        <div class="record" aria-hidden="true"><div class="record-label"><span>唱</span><i></i></div></div>
+        <div class="empty-media-caption"><h2>你的下一首歌</h2><p>貼上連結，開始播放</p></div>
+      </div>
+      <div id="appleSection" hidden><div id="applePlayer"></div><div class="video-caption"><h2 id="appleTitle"></h2><a id="appleLink" target="_blank" rel="noopener">在 Apple Music 開啟</a><p>未登入可試聽；歌詞可手動捲動。</p></div></div>
+      <div id="kkboxSection" hidden>
+        <div class="kkbox-heading"><span class="kkbox-label">KKBOX</span><span id="kkboxType">歌曲</span></div>
+        <div class="kkbox-landing"><span class="kkbox-disc" aria-hidden="true">♪</span><h2>用 KKBOX 聽這首歌</h2><p>在官方 App 或網站開啟你的分享連結</p><div class="kkbox-actions"><a id="kkboxLaunch" target="_blank" rel="noopener">在 KKBOX 開啟</a><button id="kkboxPreview" type="button">嘗試內嵌試聽</button></div></div>
+        <div id="kkboxPlayer" hidden></div>
+        <div class="video-caption"><p class="kkbox-note">播放內容與長度依 KKBOX 官方播放器、帳號及地區而定。這個播放區的歌詞需手動捲動。</p><p id="kkboxPreviewNote" class="kkbox-note" role="status">內嵌試聽的可用性依 KKBOX 服務而定。</p></div>
+      </div>
+      <div id="videoSection" hidden>
+        <div class="video-frame"><div id="video"></div></div>
+        <div class="video-caption"><h2 id="title">歌曲影片</h2><a id="watch" target="_blank" rel="noopener">在 YouTube 開啟</a></div>
+      </div>
+    </section>
+
+
+  </div>
+
+  <section class="lyrics-card">
+    <div class="lyrics-header"><div><h2>歌詞</h2></div><button id="large" class="font-button" aria-label="放大歌詞">放大</button></div>
+    <form id="search" class="lyrics-search">
+      <label class="visually-hidden" for="query">歌名或歌手</label>
+      <div class="search-field"><span aria-hidden="true">⌕</span><input id="query" placeholder="搜尋歌名或歌手" required><button type="submit">找歌詞</button></div>
+    </form>
+    <div id="results" class="results"></div>
+    <p id="kkboxLyricNote" class="lyric-status" hidden>KKBOX 歌曲請輸入歌名或歌手搜尋歌詞。</p>
+    <p id="lyricStatus" class="lyric-status" role="status"></p>
+    <div id="stageTools" hidden><strong id="stageTitle"></strong><button type="button" id="stageNext">下一首</button></div>
+    <div class="lyric-stage">
+      <div id="lines" tabindex="0" aria-label="歌詞顯示區">
+        <div class="lyrics-empty"><span aria-hidden="true">♪</span><p>等待載入歌詞</p><small>載入歌曲後，選擇相符的歌詞版本。<br>也可以匯入或貼上歌詞。</small></div>
+      </div>
+    </div>
+    <div class="lyrics-bottom">
+      <div class="sync-controls"><button id="delayWords" type="button">文字字幕慢 0.2 秒</button><label>微調（－延後／＋提前） <span class="offset-field"><input id="offset" type="number" step=".1" value="0" aria-label="歌詞時間微調秒數"><span>秒</span></span></label><label class="follow-label"><input id="follow" type="checkbox" checked> 自動跟隨</label></div>
+      <details class="lyric-tools">
+        <summary>匯入與編輯歌詞 <span aria-hidden="true">＋</span></summary>
+        <div class="tools-content">
+          <div class="tool-buttons"><label class="upload">匯入 LRC / TXT<input id="lrc" type="file" accept=".lrc,.txt,text/plain"></label><button id="paste">貼上歌詞</button><button id="saveLyrics">儲存歌詞</button></div>
+          <textarea id="editor" hidden placeholder="貼上你的歌詞，支援 [00:12.50] 時間標記" aria-label="歌詞編輯"></textarea>
+          <p>搜尋資料來自 LRCLIB，收錄與版本可能不同。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</div>
+<footer><span class="brand-mark small" aria-hidden="true"></span><p>用 iPad 播歌、看歌詞，手機開 Discord 收音。</p></footer>
+</main>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
